@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "KFCStripes";
+  src: url("/fonts/kfc-stripes-heavy.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFCSerifItalic";
+  src: url("/fonts/kfc-serif-heavy-italic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFCSans";
+  src: url("/fonts/kfc-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFCSansLight";
+  src: url("/fonts/kfc-sans-light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Escalado fluido para pantalla táctil 4K vertical (ASUS Zenbook Flip 15 girada 90°: 2160x3840) */
+  @media (orientation: portrait) and (min-width: 720px) {
+    html {
+      font-size: clamp(16px, 1.85vw, 34px);
+    }
+  }
+
+  /* Escalado fluido para monitores 4K horizontales sin escalado de sistema */
+  @media (orientation: landscape) and (min-width: 2200px) {
+    html {
+      font-size: clamp(16px, 0.95vw, 26px);
+    }
+  }
+
+  html,
+  body {
+    font-family: "KFCSans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f3f2ef;
+    color: #202124;
+    overscroll-behavior-y: contain;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(228, 0, 43, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(228, 0, 43, 0.55);
+  }
+}
+
+.font-kfc-stripes {
+  font-family: "KFCStripes", "KFCSerifItalic", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-kfc-serif-italic {
+  font-family: "KFCSerifItalic", sans-serif;
+  font-style: italic;
+}
+
+.font-kfc-sans {
+  font-family: "KFCSans", sans-serif;
+}
+
+.font-kfc-light {
+  font-family: "KFCSansLight", "KFCSans", sans-serif;
+}
+
+/* Official KFC Keyframes extracted from kfc.com.ec */
+@keyframes cartIconPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes orderCreatedBucketOuter {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-10px) scale(1.03);
+  }
+  65% {
+    transform: translateY(2px) scale(0.98);
+  }
+}
+
+@keyframes orderCreatedBucketInner {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-14px) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes kfcModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kfcFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cart-pop {
+  animation: cartIconPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-bucket-outer {
+  animation: orderCreatedBucketOuter 1.35s ease-in-out infinite;
+}
+
+.animate-bucket-inner {
+  animation: orderCreatedBucketInner 1.35s ease-in-out infinite;
+}
+
+.animate-kfc-modal {
+  animation: kfcModalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-kfc-fade {
+  animation: kfcFadeSlide 0.25s ease-out;
+}
+
+/* Textured red KFC card frame matching kiosk category/bestseller cards */
+.kfc-red-card-frame {
+  border: 6px solid #e4002b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

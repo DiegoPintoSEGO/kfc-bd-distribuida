@@ -1,0 +1,20 @@
+# Dependencias
+node_modules/
+
+# Credenciales: NUNCA subir
+.env
+backend/.env
+*.env.local
+
+# Archivos generados
+frontend/dist/
+estado/
+*.log
+__pycache__/
+*.pyc
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

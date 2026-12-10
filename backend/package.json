@@ -1,0 +1,17 @@
+{
+  "name": "kfc-kiosk-backend",
+  "version": "1.0.0",
+  "description": "Backend API REST para Kiosko Autopedido KFC Multi-Region (Sierra Local / Costa AWS / Oriente Azure -> Master)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mssql": "^11.0.1",
+    "nodemailer": "^6.9.16"
+  }
+}
